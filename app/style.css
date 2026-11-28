@@ -1,0 +1,226 @@
+:root {
+  --bg: #0c0c10;
+  --panel: #17171d;
+  --panel2: #1f1f27;
+  --line: #2c2c38;
+  --text: #f4f2ec;
+  --muted: #b9b6ad;
+  --gold: #ffc531;
+  --gold-dim: #e0a800;
+  --red: #ff3b30;
+  --green: #2fd47a;
+  --amber: #ff9f0a;
+  --blue: #5eb2ff;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 16px; }
+
+a { color: var(--gold); }
+
+.top {
+  background: linear-gradient(180deg, #1a1503 0%, #0c0c10 100%);
+  border-bottom: 1px solid var(--line);
+  padding: 22px 0 14px;
+}
+
+.brand {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.brand span { color: var(--gold); }
+
+.tagline { margin: 6px 0 0; color: var(--muted); font-size: 15px; }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.stat {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+}
+
+.stat b { display: block; font-size: 26px; color: var(--gold); line-height: 1.1; }
+.stat span { font-size: 13px; color: var(--muted); }
+
+.controls {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-bottom: 16px;
+}
+
+.searchrow { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.searchrow input[type="search"] {
+  flex: 1 1 260px;
+  min-width: 200px;
+  padding: 11px 14px;
+  font-size: 16px;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.searchrow select {
+  padding: 11px 10px;
+  font-size: 15px;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+.chip {
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--panel2);
+  color: var(--text);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #111;
+  font-weight: 700;
+}
+
+.verdict-legend { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
+.verdict-legend b { color: var(--text); }
+
+.count { margin: 4px 0 14px; color: var(--muted); font-size: 14px; }
+.count b { color: var(--text); }
+
+.deals {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card h2 { font-size: 17px; line-height: 1.3; margin: 0; }
+.card h2 a { color: var(--text); text-decoration: none; }
+.card h2 a:hover { color: var(--gold); }
+
+.meta { display: flex; gap: 8px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+.meta .store { color: var(--blue); font-weight: 600; }
+
+.price-row { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.price { font-size: 26px; font-weight: 800; color: var(--gold); }
+.was { color: var(--muted); text-decoration: line-through; font-size: 15px; }
+.off {
+  background: var(--red);
+  color: #fff;
+  font-weight: 800;
+  font-size: 13px;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+.save { color: var(--green); font-weight: 700; font-size: 14px; }
+
+.verdict {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  text-transform: uppercase;
+}
+.verdict.new-low { background: var(--gold); color: #111; }
+.verdict.strong { background: #123d22; color: var(--green); border: 1px solid var(--green); }
+.verdict.good { background: #12283d; color: var(--blue); border: 1px solid var(--blue); }
+.verdict.routine { background: #2c2c38; color: var(--muted); border: 1px solid var(--line); }
+
+.evidence { font-size: 14px; color: var(--muted); margin: 0; flex: 1; }
+
+.checked { font-size: 12.5px; color: var(--muted); }
+.checked b { color: var(--text); font-weight: 600; }
+
+.cta {
+  display: block;
+  text-align: center;
+  background: var(--gold);
+  color: #111;
+  font-weight: 800;
+  text-decoration: none;
+  padding: 11px;
+  border-radius: 8px;
+  margin-top: 2px;
+}
+.cta:hover { background: var(--gold-dim); }
+
+.empty { padding: 40px 0; text-align: center; color: var(--muted); }
+
+.detail { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+.detail h1 { margin: 0 0 8px; font-size: 26px; line-height: 1.25; }
+.detail dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin: 16px 0; }
+.detail dt { font-weight: 700; color: var(--muted); }
+.detail dd { margin: 0; }
+.detail .cta { max-width: 340px; }
+
+.compare { margin-top: 22px; }
+.compare h2 { font-size: 18px; margin: 0 0 10px; }
+.compare table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.compare th, .compare td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.compare th { color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: 0.4px; }
+.best-row td { font-weight: 700; }
+.best-row td:first-child::after { content: " ★ best"; color: var(--gold); font-size: 13px; }
+
+.back { display: inline-block; margin: 18px 0 12px; }
+
+footer { margin: 36px auto 48px; color: var(--muted); font-size: 13.5px; border-top: 1px solid var(--line); padding-top: 16px; }
+
+@media (max-width: 900px) {
+  .deals { grid-template-columns: repeat(2, 1fr); }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  body { font-size: 15px; }
+  .deals { grid-template-columns: 1fr; }
+  .brand { font-size: 21px; }
+  .detail h1 { font-size: 21px; }
+  .detail dl { grid-template-columns: 1fr; gap: 0; }
+  .detail dd { margin-bottom: 8px; }
+  .compare { overflow-x: auto; }
+}
